@@ -4,147 +4,65 @@
   <Repository>shaneisrael/fireshare:latest</Repository>
   <Registry>https://hub.docker.com/r/shaneisrael/fireshare</Registry>
   <Network>bridge</Network>
-  <MyIP/>
-  <Shell>sh</Shell>
+  <Shell>bash</Shell>
   <Privileged>false</Privileged>
   <Support>https://forums.unraid.net/topic/124036-support-fireshare/</Support>
   <Project>https://github.com/fireshare-app/fireshare</Project>
-  <Overview>Fireshare allows you to easily share your media whether that be game clips, screen records, or movies through a unique publically accessible link. &#xD;
+  <ReadMe>https://github.com/fireshare-app/fireshare/blob/main/docs/EnvironmentVariables.md</ReadMe>
+  <Overview>Fireshare turns a folder of game clips, screen recordings and photos into a media library with shareable links. Each video and image gets its own page that plays in any browser and previews properly when pasted into Discord or other chat apps. You decide what is public, what is link-only, and what needs a password.&#xD;
 &#xD;
-default username/password: **admin / admin**&#xD;
+Default login: **admin / admin**. Change ADMIN_PASSWORD before exposing Fireshare to the internet. To reset a forgotten admin password, set ADMIN_PASSWORD to a new value and restart the container.&#xD;
 &#xD;
-Add "--gpus=all" to the Extra Parameters field if you have a valid GPU for transcoding (see transcoding setup docs on the github page)
+Supported video formats: **mp4, m4v, mov, webm**.&#xD;
 &#xD;
-This software is currently being actively developed on. If you have feature ideas or suggestions please visit the GitHub project.&#xD;
+**Image tags:** `latest` includes an NVIDIA (NVENC) build of FFmpeg. If you won't transcode on an NVIDIA GPU, change the Repository to `shaneisrael/fireshare:latest-lite` for a much smaller image.&#xD;
 &#xD;
-Currently Supported File Types: **mp4, mov, webm**&#xD;
+**GPU transcoding:** install the "NVIDIA Driver" plugin, add `--gpus=all` to Extra Parameters (Advanced View), and set Enable Transcoding and GPU Transcoding to true.&#xD;
 &#xD;
-You can change the default password by setting a value for the variable ADMIN_PASSWORD. If you forget the admin password, change the ADMIN_PASSWORD to something else and restart the container.&#xD;
-</Overview>
+Every setting on the Settings pages can also be set by an environment variable. See the ReadMe link for the full list.</Overview>
   <Category>MediaServer:Video MediaServer:Photos</Category>
   <WebUI>http://[IP]:[PORT:80]</WebUI>
-  <TemplateURL/>
   <Icon>https://raw.githubusercontent.com/fireshare-app/fireshare/main/app/client/src/assets/logo_square.png</Icon>
   <ExtraParams/>
   <PostArgs/>
-  <CPUset/>
-  <DateInstalled>1653520201</DateInstalled>
   <DonateText>If you like Fireshare and want to support its development you can always buy me a coffee. Thank you!</DonateText>
   <DonateLink>https://buymeacoffee.com/shaneisrael</DonateLink>
-  <Description>Fireshare allows you to easily share your media whether that be game clips, screen records, or movies, or even images through a unique publically (or privately) accessible link. &#xD;
-&#xD;
-default username/password: **admin / admin**&#xD;
-</Description>
-  <Networking>
-    <Mode>bridge</Mode>
-    <Publish>
-      <Port>
-        <HostPort>8080</HostPort>
-        <ContainerPort>80</ContainerPort>
-        <Protocol>tcp</Protocol>
-      </Port>
-    </Publish>
-  </Networking>
-  <Data>
-    <Volume>
-      <HostDir>/mnt/user/appdata/fireshare/data</HostDir>
-      <ContainerDir>/data</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-    <Volume>
-      <HostDir>/mnt/user/appdata/fireshare/processed</HostDir>
-      <ContainerDir>/processed</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-    <Volume>
-      <HostDir></HostDir>
-      <ContainerDir>/videos</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-    <Volume>
-      <HostDir></HostDir>
-      <ContainerDir>/images</ContainerDir>
-      <Mode>rw</Mode>
-    </Volume>
-  </Data>
-  <Environment>
-    <Variable>
-      <Value />
-      <Name>DOMAIN</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>admin</Value>
-      <Name>ADMIN_USERNAME</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>admin</Value>
-      <Name>ADMIN_PASSWORD</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value/>
-      <Name>SECRET_KEY</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>5</Value>
-      <Name>MINUTES_BETWEEN_VIDEO_SCANS</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>0</Value>
-      <Name>THUMBNAIL_VIDEO_LOCATION</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value/>
-      <Name>STEAMGRIDDB_API_KEY</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>false</Value>
-      <Name>ENABLE_TRANSCODING</Name>
-      <Mode/>
-    </Variable>
-      <Variable>
-      <Value>false</Value>
-      <Name>TRANSCODE_GPU</Name>
-      <Mode/>
-    </Variable>
-      <Variable>
-      <Value>all</Value>
-      <Name>NVIDIA_DRIVER_CAPABILITIES</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>99</Value>
-      <Name>PUID</Name>
-      <Mode/>
-    </Variable>
-    <Variable>
-      <Value>100</Value>
-      <Name>PGID</Name>
-      <Mode/>
-    </Variable>
-  </Environment>
-  <Labels/>
-  <Config Name="Admin Username" Target="ADMIN_USERNAME" Default="admin" Mode="" Description="The admin account username" Type="Variable" Display="always" Required="true" Mask="false">admin</Config>
-  <Config Name="Admin Password" Target="ADMIN_PASSWORD" Default="admin" Mode="" Description="The admin account password" Type="Variable" Display="always" Required="true" Mask="true">admin</Config>
-  <Config Name="Domain" Target="DOMAIN" Default="" Mode="" Description="The domain your fireshare instance is located. This is required for Open Graph tags to work in social media sites/apps where you share your links. (leave out http:// and https://) example: fireshare.mysite.com" Type="Variable" Display="always" Required="false" Mask="false"></Config>
-  <Config Name="Secret Key" Target="SECRET_KEY" Default="" Mode="" Description="Replace with some random string. Without it, you'll be forced to login every restart of the app." Type="Variable" Display="always" Required="false" Mask="true"></Config>
-  <Config Name="Video Scan Interval" Target="MINUTES_BETWEEN_VIDEO_SCANS" Default="5" Mode="" Description="How often in minutes Fireshare will scan for new videos" Type="Variable" Display="always" Required="false" Mask="false">5</Config>
-  <Config Name="Thumbnail Location" Target="THUMBNAIL_VIDEO_LOCATION" Default="" Mode="" Description="The location in the video thumbnails are generated. A value between 0-100 where 50 would be the frame in the middle of the video file and 0 would be the first frame of the video." Type="Variable" Display="always" Required="false" Mask="false">0</Config>
-  <Config Name="SteamGridDB Api Key" Target="STEAMGRIDDB_API_KEY" Default="" Mode="" Description="Required for and enables game categorization." Type="Variable" Display="always" Required="false" Mask="true"></Config>  
-  <Config Name="Enable Transcoding" Target="ENABLE_TRANSCODING" Default="false" Mode="" Description="Allow Fireshare to transcode your videos." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
-  <Config Name="GPU Transcoding" Target="TRANSCODE_GPU" Default="false" Mode="" Description="If transcoding enabled, use nvidia gpu transcoding if available." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
-  <Config Name="Nvidia Driver Capabilities" Target="NVIDIA_DRIVER_CAPABILITIES" Default="all" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">all</Config>
-  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="" Type="Variable" Display="always" Required="true" Mask="false">99</Config>
-  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="" Type="Variable" Display="always" Required="true" Mask="false">100</Config>
-  <Config Name="Appdata" Target="/data" Default="" Mode="rw" Description="Container Path: /data" Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fireshare/data</Config>
-  <Config Name="Processed Data" Target="/processed" Default="" Mode="rw" Description="This is where data generated by fireshare related to your shared videos will live. If this is not mapped, whenever you update the container this data will be lost and will need to be regenerated. DO NOT EDIT OR CHANGE FILES IN THIS DIRECTORY." Type="Path" Display="always" Required="false" Mask="false">/mnt/user/appdata/fireshare/processed</Config>
-  <Config Name="Videos" Target="/videos" Default="" Mode="rw" Description="This is where fireshare will look for videos that you want to share." Type="Path" Display="always" Required="true" Mask="false"></Config>
-  <Config Name="Images" Target="/images" Default="" Mode="rw" Description="This is where fireshare will look for images that you want to share." Type="Path" Display="always" Required="true" Mask="false"></Config>
-  <Config Name="Web" Target="80" Default="" Mode="tcp" Description="Container Port: 80" Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+
+  <!-- Ports and paths -->
+  <Config Name="Web UI Port" Target="80" Default="8080" Mode="tcp" Description="Host port for the Fireshare web UI." Type="Port" Display="always" Required="true" Mask="false">8080</Config>
+  <Config Name="Videos" Target="/videos" Default="" Mode="rw" Description="Your video library. Fireshare scans this folder (and its subfolders) for videos to share, and saves uploads here." Type="Path" Display="always" Required="true" Mask="false"></Config>
+  <Config Name="Images" Target="/images" Default="" Mode="rw" Description="Your image library. Recommended: if this isn't mapped, uploaded images are lost when the container is updated." Type="Path" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Appdata" Target="/data" Default="/mnt/user/appdata/fireshare/data" Mode="rw" Description="Database, settings and the generated session key. Back this up before major upgrades." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fireshare/data</Config>
+  <Config Name="Processed Data" Target="/processed" Default="/mnt/user/appdata/fireshare/processed" Mode="rw" Description="Posters, previews and transcodes Fireshare generates. Required: the container won't start without it. Do not edit files in this folder." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/fireshare/processed</Config>
+
+  <!-- Core settings -->
+  <Config Name="Admin Username" Target="ADMIN_USERNAME" Default="admin" Mode="" Description="Username of the administrator account created on first start. Re-applied on every start." Type="Variable" Display="always" Required="false" Mask="false">admin</Config>
+  <Config Name="Admin Password" Target="ADMIN_PASSWORD" Default="admin" Mode="" Description="Password for the administrator account. Applied on first start and again whenever you change it here, so a password changed inside Fireshare is kept across restarts." Type="Variable" Display="always" Required="false" Mask="true">admin</Config>
+  <Config Name="Domain" Target="DOMAIN" Default="" Mode="" Description="The domain Fireshare is reached at, without http:// or https:// (e.g. clips.example.com). Needed for link previews in Discord and other apps, and for notifications." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="Video Scan Interval" Target="MINUTES_BETWEEN_VIDEO_SCANS" Default="5" Mode="" Description="Minutes between library scans for new or removed files. 0 turns off the automatic scan; you can still scan from the admin panel." Type="Variable" Display="always" Required="false" Mask="false">5</Config>
+  <Config Name="SteamGridDB API Key" Target="STEAMGRIDDB_API_KEY" Default="" Mode="" Description="Optional. Fetches game artwork and metadata automatically (free key at steamgriddb.com). Games can also be added by hand without one." Type="Variable" Display="always" Required="false" Mask="true"></Config>
+  <Config Name="Allow Public Uploads" Target="ALLOW_PUBLIC_UPLOAD" Default="" Mode="" Description="Leave empty to manage this in Settings (on by default). Set to false to refuse uploads from visitors who aren't signed in; while set, the setting is locked in the app." Type="Variable" Display="always" Required="false" Mask="false"></Config>
+  <Config Name="PUID" Target="PUID" Default="99" Mode="" Description="User ID Fireshare runs as. 99 is nobody on Unraid." Type="Variable" Display="advanced" Required="true" Mask="false">99</Config>
+  <Config Name="PGID" Target="PGID" Default="100" Mode="" Description="Group ID Fireshare runs as. 100 is users on Unraid." Type="Variable" Display="advanced" Required="true" Mask="false">100</Config>
+
+  <!-- Transcoding -->
+  <Config Name="Enable Transcoding" Target="ENABLE_TRANSCODING" Default="false" Mode="" Description="Make 1080p, 720p and 480p versions of your videos for smoother playback on slow connections." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+  <Config Name="GPU Transcoding" Target="TRANSCODE_GPU" Default="false" Mode="" Description="Transcode on an NVIDIA GPU (NVENC). Needs the NVIDIA Driver plugin and --gpus=all in Extra Parameters. Has no effect on the -lite image." Type="Variable" Display="always" Required="false" Mask="false">false</Config>
+  <Config Name="Transcode Qualities" Target="TRANSCODE_QUALITIES" Default="" Mode="" Description="Optional. Comma-separated qualities this server may make, e.g. 1080p,720p, or none. Empty allows all three." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Auto Transcode Default" Target="AUTO_TRANSCODE_DEFAULT" Default="" Mode="" Description="Optional. Whether 'Transcode new videos automatically' starts on (true) or off (false) for a new install. Empty means on." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Live Transcoding (GPU)" Target="LIVE_TRANSCODE_GPU" Default="" Mode="" Description="Optional. true streams lower qualities with NVENC as they're watched instead of storing copies. Empty leaves it to Settings > Transcoding." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Live Transcoding (CPU)" Target="LIVE_TRANSCODE_CPU" Default="" Mode="" Description="Optional. true streams lower qualities on the CPU as they're watched. Empty leaves it to Settings > Transcoding." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Thumbnail Location" Target="THUMBNAIL_VIDEO_LOCATION" Default="0" Mode="" Description="Where in the video posters are taken, as a percentage from 0 to 100: 0 is the first frame, 50 the middle." Type="Variable" Display="advanced" Required="false" Mask="false">0</Config>
+  <Config Name="NVIDIA Driver Capabilities" Target="NVIDIA_DRIVER_CAPABILITIES" Default="all" Mode="" Description="Driver features exposed to the container. Must include video (or be all) for NVENC. Only matters for GPU transcoding." Type="Variable" Display="advanced" Required="false" Mask="false">all</Config>
+
+  <!-- Security and reverse proxy -->
+  <Config Name="Trusted Proxy Hops" Target="LOGIN_IP_WHITELIST_TRUSTED_PROXIES" Default="" Mode="" Description="Optional. Set to 2 when Fireshare sits behind a reverse proxy (SWAG, Nginx Proxy Manager, Traefik, Cloudflare Tunnel) so it sees visitors' real IPs. Empty means 1 (the built-in nginx only)." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Login IP Whitelist" Target="LOGIN_IP_WHITELIST" Default="" Mode="" Description="Optional. Comma-separated IPs or CIDR ranges allowed to log in, e.g. 192.168.1.0/24. Empty allows logins from anywhere." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Secure Cookies" Target="SECURE_COOKIES" Default="false" Mode="" Description="Set to true only if you always reach Fireshare over HTTPS. With true over plain HTTP, logging in silently fails." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
+  <Config Name="Secret Key" Target="SECRET_KEY" Default="" Mode="" Description="Leave empty. A key is generated on first start and kept in /data. Only set it if several Fireshare containers must share sessions." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+
+  <!-- Other -->
+  <Config Name="Storage Limit (GB)" Target="STORAGE_LIMIT_GB" Default="" Mode="" Description="Optional. Caps the space the library may use, in GiB; uploads that would go over are refused. Empty or 0 means no limit." Type="Variable" Display="advanced" Required="false" Mask="false"></Config>
+  <Config Name="Discord Webhook URL" Target="DISCORD_WEBHOOK_URL" Default="" Mode="" Description="Optional. Posts new uploads to a Discord channel. While set, the setting is locked in the app." Type="Variable" Display="advanced" Required="false" Mask="true"></Config>
+  <Config Name="Log Level" Target="FS_LOGLEVEL" Default="INFO" Mode="" Description="DEBUG, INFO, WARNING, ERROR or CRITICAL." Type="Variable" Display="advanced" Required="false" Mask="false">INFO</Config>
 </Container>
